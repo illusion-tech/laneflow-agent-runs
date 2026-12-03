@@ -1,0 +1,17 @@
+name: Validate Telemetry Dataset
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install agent-run-tracker
+        run: cargo install --git https://github.com/illusion-tech/agent-run-tracker --locked
+      - name: Validate JSONL schema, redaction, and idempotency keys
+        run: agent-run-tracker validate .

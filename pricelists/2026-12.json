@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "effective_date": "2026-12-03",
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "note": "Public reference pricelist for pricelist_recomputed cost estimates; not billed_actual.",
+  "models": {}
+}
