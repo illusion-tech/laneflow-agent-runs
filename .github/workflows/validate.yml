@@ -17,4 +17,4 @@ jobs:
           path: .cache/agent-run-tracker
       - uses: dtolnay/rust-toolchain@stable
       - name: Validate JSONL schema, redaction, and idempotency keys
-        run: cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked -- validate .
+        run: cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- validate .
