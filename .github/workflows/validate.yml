@@ -10,10 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout agent-run-tracker
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: illusion-tech/agent-run-tracker
+          path: .cache/agent-run-tracker
       - uses: dtolnay/rust-toolchain@stable
-      - name: Install agent-run-tracker
-        env:
-          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-        run: cargo install --git https://github.com/illusion-tech/agent-run-tracker --locked
       - name: Validate JSONL schema, redaction, and idempotency keys
-        run: agent-run-tracker validate .
+        run: cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked -- validate .
