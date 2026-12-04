@@ -4,8 +4,8 @@
   "pr_number": 1704,
   "task_id": "gh:illusion-tech/laneflow#1684",
   "merged": true,
-  "review_rework_rounds": 0,
-  "first_review_passed": null,
+  "review_rework_rounds": 2,
+  "first_review_passed": false,
   "commit_mappings": [
     {
       "original_oid": "2d99ba9b5038ca6d70fc50e25eaed39d77be2ac9",
