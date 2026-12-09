@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: illusion-tech/agent-run-tracker
-          ref: 141d94ef896496c5491c21462a5e88163bbcd5b2c6622773e332c821c5cf040d
+          ref: 8f94df8d8476e3b7a8bd15c6389acaa2c3984d075a59c44a7d57aa7675f274ec # v0.3.1
           path: .cache/agent-run-tracker
       - uses: dtolnay/rust-toolchain@stable
       - name: Validate JSONL schema, redaction, and idempotency keys
