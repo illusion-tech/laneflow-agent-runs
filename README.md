@@ -5,7 +5,7 @@ Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR de
 ## Contract & Architecture
 
 - **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 2`.
-- **Collector & validator CLI**: [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker) `v0.3.1`, the version CI pins. Earlier releases write schema 1 records, which this dataset no longer accepts.
+- **Collector & validator CLI**: [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker) `v0.3.1`, the version CI pins. Releases before `v0.3.0` write schema 1 records, which this dataset no longer accepts.
 - **Zero cloud database**: pure append-only JSONL files are the sole source of truth; local SQLite (`telemetry.db`) is a `.gitignore`-d derived query cache rebuilt idempotently from JSONL.
 
 ## Layout
