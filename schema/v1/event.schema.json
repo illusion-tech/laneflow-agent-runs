@@ -1,30 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/illusion-tech/laneflow-agent-runs/schema/v1/event.schema.json",
-  "title": "LaneFlow Agent Run Telemetry Event (v1)",
+  "title": "LaneFlow Agent Run Telemetry Event (schema_version 2)",
   "type": "object",
   "required": [
     "schema_version",
     "ingest_event_id",
     "run_id",
-    "recorded_at_ms",
     "event_type"
   ],
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": { "const": 2 },
     "ingest_event_id": { "type": "string", "minLength": 1 },
     "native_event_id": { "type": ["string", "null"] },
     "run_id": {
       "type": "string",
       "pattern": "^run_[0-7][0-9a-hjkmnp-tv-z]{25}$"
     },
-    "recorded_at_ms": { "type": "integer" },
+    "recorded_at_ms": { "type": ["integer", "null"] },
     "event_type": {
       "enum": [
         "run_started",
         "run_ended",
         "request_completed",
+        "desktop_usage",
         "tool_call_completed",
+        "source_anchor_evidence",
         "commit_linked"
       ]
     }
