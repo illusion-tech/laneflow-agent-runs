@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "laneflow": { "work_items": "gh:illusion-tech/laneflow" }
+  }
+}

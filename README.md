@@ -4,13 +4,14 @@ Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR de
 
 ## Contract & Architecture
 
-- **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 2`.
-- **Collector & validator CLI**: [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker) `v0.4.0`, the version CI pins. Releases before `v0.3.0` write schema 1 records, which this dataset no longer accepts, and releases before `v0.4.0` reject the records of the sources `claude_code_otlp` and `minimax_code_session_jsonl` as unknown.
+- **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 3`.
+- **Collector & validator CLI**: [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker) `v0.5.0`, the version CI pins. Releases before `v0.5.0` write schema 2 or earlier records, which this dataset no longer accepts.
 - **Zero cloud database**: pure append-only JSONL files are the sole source of truth; local SQLite (`telemetry.db`) is a `.gitignore`-d derived query cache rebuilt idempotently from JSONL.
 
 ## Layout
 
 ```text
+data/v1/datasets.json
 data/v1/repos/laneflow/
 ├── runs/YYYY-MM/run_<26-char-lowercase-ulid>.jsonl
 ├── prs/<thousand-bucket>/pr-<number>.json
@@ -18,6 +19,8 @@ data/v1/repos/laneflow/
 pricelists/YYYY-MM.json
 schema/v1/event.schema.json
 ```
+
+`data/v1/datasets.json` declares that the `laneflow` dataset records the work items of `gh:illusion-tech/laneflow`. A Run links each of its work items, written `gh:illusion-tech/laneflow#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
 
 ## Voluntary Community Contributions
 
