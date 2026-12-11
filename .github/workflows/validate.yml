@@ -4,18 +4,69 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+# .github/scripts/baseline.sh reads these to find the published data that
+# a change builds on.
+env:
+  EVENT: ${{ github.event_name }}
+  MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+  PUSH_BEFORE: ${{ github.event.before }}
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Checkout agent-run-tracker
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: illusion-tech/agent-run-tracker
           ref: 7551c3cad3746f8a4dc3bfe5e3d88256495a6ec86dd9eda8b4c56ba934a23a48 # v0.5.0
           path: .cache/agent-run-tracker
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - name: Validate JSONL schema, redaction, and idempotency keys
-        run: cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- validate .
+      - name: Resolve the baseline
+        run: bash .github/scripts/baseline.sh >> "$GITHUB_ENV"
+      - name: Validate JSONL schema, redaction, idempotency keys and published records
+        run: |
+          set -euo pipefail
+          args=(validate .)
+          if [ -n "$BASE" ]; then
+            args+=(--base "$BASE")
+          fi
+          cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- "${args[@]}"
+
+  # A pull request that merges through the queue changes data only; CI,
+  # schema, price lists, the dataset declaration and the README are merged
+  # by a maintainer. No path filter: every merge group must report this job.
+  data-scope:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve the baseline
+        run: bash .github/scripts/baseline.sh >> "$GITHUB_ENV"
+      - name: Check that only data/v1/repos/laneflow/ changes
+        run: |
+          set -euo pipefail
+          outside=0
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              data/v1/repos/laneflow/*) ;;
+              *)
+                echo "::error::$path is outside data/v1/repos/laneflow/; a maintainer merges this change"
+                outside=1
+                ;;
+            esac
+          done < <(git diff --name-only --no-renames -z "$BASE" HEAD)
+          exit "$outside"
