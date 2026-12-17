@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1780,
+  "task_id": "gh:illusion-tech/laneflow#1775",
+  "merged": true,
+  "review_rework_rounds": 1,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "cd3ee9e3d7efcea6b157de5c8ac63b1b79862a69",
+      "main_oid": "e6b2f0b2ff370776775be589b65a34bdf2d69f9b",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "236f6787ff54221bcd2171f3e23213f769abe4f0",
+      "main_oid": "76dae204be1a1235ac1c54c104d3ea0b0f9161ce",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "b6866135f130bf7959134dc714e4eb6bdd8bc06d",
+      "main_oid": "608cda00defec358e3f3a5f8eedc340ba88a8c84",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "19c7aa61e8320aa26004426b2e013a1cb9659141",
+      "main_oid": "1ee59a91082e9b72d1abdb249fd40006f3cf054d",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "04e9accc2706f2e0a7ce1603cc2167d28762c34b",
+      "main_oid": "f48c339bb9c7865fedb6960061b2ab8c77fe447a",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "64b5a10d2da7ca8b53bc7a7d1804de7667d6765a",
+      "main_oid": "8a16e3789a79a2fb9e8b032e82a2ba99de86dca4",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "fbaf5a9ee3911b0ef18449f40ad652023ac001ce",
+      "main_oid": "c29280af1b49c24cb1854b0365d487fdbc33b165",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "1c47f243f02f0d23b4c3c3411e15d302f48da681",
+      "main_oid": "b6fca2e0a4f412b52e4a0f7fee3cab1c54e60515",
+      "primary_run_id": "run_01ma27jjphax7mswbv0v0e6wnz",
+      "unresolved_reason": null
+    }
+  ]
+}
