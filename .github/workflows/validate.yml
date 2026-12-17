@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: illusion-tech/agent-run-tracker
-          ref: 7551c3cad3746f8a4dc3bfe5e3d88256495a6ec86dd9eda8b4c56ba934a23a48 # v0.5.0
+          ref: aeb3a9a83decec252de76fde91cac36f3f89f9701deb01de234d9088f206308f # v0.7.0
           path: .cache/agent-run-tracker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
