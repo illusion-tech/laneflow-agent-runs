@@ -5,8 +5,8 @@ Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR de
 ## Contract & Architecture
 
 - **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 3`.
-- **Collector & validator CLI**: [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker) `v0.5.0`, the version CI pins. Releases before `v0.5.0` write schema 2 or earlier records, which this dataset no longer accepts.
-- **Zero cloud database**: pure append-only JSONL files are the sole source of truth; local SQLite (`telemetry.db`) is a `.gitignore`-d derived query cache rebuilt idempotently from JSONL.
+- CI pins [**Agent Run Tracker v0.7.0**](https://github.com/illusion-tech/agent-run-tracker/releases/tag/v0.7.0) by commit. Use the same version to collect, validate and publish data locally. Releases before `v0.5.0` wrote older Run schemas that this dataset no longer accepts.
+- **Git** tracks Run events in JSONL and work item records in JSON. ART can rebuild the local SQLite query cache (`telemetry.db`) from these files.
 
 ## Layout
 
@@ -15,18 +15,24 @@ data/v1/datasets.json
 data/v1/repos/laneflow/
 ├── runs/YYYY-MM/run_<26-char-lowercase-ulid>.jsonl
 ├── prs/<thousand-bucket>/pr-<number>.json
-└── tasks/<thousand-bucket>/task-<number>.json
+└── tasks/<thousand-bucket>/
+    ├── task-<number>.json
+    └── links-<number>.json  (optional)
 pricelists/YYYY-MM.json
 schema/v1/event.schema.json
 ```
 
 `data/v1/datasets.json` declares that the `laneflow` dataset records the work items of `gh:illusion-tech/laneflow`. A Run links each of its work items, written `gh:illusion-tech/laneflow#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
 
+Optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.7.0/docs/cli-design.md#repair-and-retry-evidence) record verified associations for one work item. Existing Runs need no changes. With permission, use `art sync links` to record evidence or revoke a claim. Keep the input batch outside the dataset.
+
+To preview a work item, refresh the local copy of `origin/main` and run `art --repo laneflow --data-repo <root> publish --task <task-id> --via pr --dry-run` with the verified absolute path to this repository. Check the links file and every selected Run, including Runs shared with other work items. Obtain separate permission to publish the selected files. Publishing with `--run` omits the links file.
+
 ## Checks and Merging
 
 CI runs two checks on every pull request and merge group:
 
-- **`validate`** runs `art validate . --base <baseline>`: schema compliance, redaction rules, unique `ingest_event_id`, and that the change only appends to published records. A Run file must keep the records it already holds, and no published Run, PR or task record may be removed or moved. The baseline is the published data the change builds on: the base branch of the pull request, or the parent commit of the merge group.
+- **`validate`** runs `art validate . --base <baseline>` against the base of the pull request or merge group. It checks schema compliance, redaction, unique `ingest_event_id` values and link consistency. Published Run, PR, task and link files must stay in place. Run events can only be appended. PR and task records may be updated. Link files must retain every published claim, decision and revocation.
 - **`data-scope`** fails when the change touches anything outside `data/v1/repos/laneflow/`.
 
 `main` merges through a merge queue with rebase, so each pull request is checked again on top of the pull requests queued before it.
