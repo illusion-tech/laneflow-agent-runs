@@ -44,9 +44,13 @@ CI runs two checks on every pull request and merge group:
 
 - **Maintainers' data pull requests** merge automatically: a maintainer who opens one with auto-merge on adds it to the queue, and it merges once both checks pass. A maintainer who wants a pull request looked at first leaves auto-merge off.
 - **Community pull requests** are reviewed and merged by a maintainer.
-- **Changes outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`)**, such as CI, the schema, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer. Changing `data/v1/datasets.json` also triggers `datasets_changed` under `validate --base` by design.
+- **Changes outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`)**, such as CI, the schema, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer. Changing `data/v1/datasets.json` also triggers `datasets_changed` under `validate --base` by design; do not relax normal data PR gates for a declaration migration.
 
-After a push to `main`, `validate` runs again against the previous head of `main`.
+After a push to `main`, `validate` runs again against the previous head of `main`. For a `data/v1/datasets.json` migration, that first `main` push will also report `datasets_changed` rather than turning green automatically, so treat the migration as verified only after completing a full receipt:
+
+1. **Pre-merge**: on the frozen base and PR head, confirm only governance/declaration files changed (`data/v1/repos/` has zero diff) and full `art validate .` (without `--base`) passes using the pinned ART version.
+2. **Post-merge first `main` push**: verify `validate` reports only `datasets_changed` against the pre-merge `main` SHA and record its Actions run link separately.
+3. **Post-merge acceptance**: run full `art validate .` (without `--base`) on the exact merged `main` SHA with the pinned ART version, then verify a first or synthetic data PR for the newly declared dataset based on the new `main` passes both `validate` (`--base`) and `data-scope` and record that green run link separately.
 
 ## Voluntary Community Contributions
 
