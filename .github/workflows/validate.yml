@@ -56,15 +56,15 @@ jobs:
           persist-credentials: false
       - name: Resolve the baseline
         run: bash .github/scripts/baseline.sh >> "$GITHUB_ENV"
-      - name: Check that only data/v1/repos/laneflow/ changes
+      - name: Check that only declared dataset paths change
         run: |
           set -euo pipefail
           outside=0
           while IFS= read -r -d '' path; do
             case "$path" in
-              data/v1/repos/laneflow/*) ;;
+              data/v1/repos/laneflow/*|data/v1/repos/agent-run-tracker/*) ;;
               *)
-                echo "::error::$path is outside data/v1/repos/laneflow/; a maintainer merges this change"
+                echo "::error::$path is outside declared dataset paths (data/v1/repos/laneflow/ or data/v1/repos/agent-run-tracker/); a maintainer merges this change"
                 outside=1
                 ;;
             esac
