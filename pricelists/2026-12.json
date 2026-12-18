@@ -4,5 +4,113 @@
   "currency": "USD",
   "unit": "per_1m_tokens",
   "note": "Public reference pricelist for pricelist_recomputed cost estimates; not billed_actual.",
-  "models": {}
+  "token_categories": {
+    "input": "Uncached input tokens (request usage.input_tokens).",
+    "cache_read": "Cache read tokens (request usage.cache_read_input_tokens).",
+    "cache_write": "Cache write tokens (request usage.cache_write_input_tokens).",
+    "output": "Output tokens (request usage.output_tokens)."
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "prices": {
+        "input": {
+          "usd_per_1m_tokens": 4.0,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "cache_read": {
+          "usd_per_1m_tokens": 0.2,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "cache_write": {
+          "usd_per_1m_tokens": 5.0,
+          "tier": "5-minute cache write",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "output": {
+          "usd_per_1m_tokens": 20.0,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        }
+      },
+      "notes": "Request records do not distinguish 5-minute from 1-hour cache writes, so the estimate uses the 5-minute cache-write tier. This is a public reference estimate, not billed_actual."
+    },
+    "claude-fable-5-2": {
+      "display_name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "prices": {
+        "input": {
+          "usd_per_1m_tokens": 8.0,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "cache_read": {
+          "usd_per_1m_tokens": 0.2,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "cache_write": {
+          "usd_per_1m_tokens": 10.0,
+          "tier": "5-minute cache write",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "output": {
+          "usd_per_1m_tokens": 40.0,
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        }
+      },
+      "notes": "Request records do not distinguish 5-minute from 1-hour cache writes, so the estimate uses the 5-minute cache-write tier. This is a public reference estimate, not billed_actual."
+    },
+    "gemini-4-neon-medium": {
+      "display_name": "Gemini 4 Neon",
+      "provider": "Google",
+      "prices": {
+        "input": {
+          "usd_per_1m_tokens": 3.0,
+          "tier": "Standard",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        "cache_read": {
+          "usd_per_1m_tokens": 0.15,
+          "tier": "Standard context caching",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        "cache_write": {
+          "usd_per_1m_tokens": null,
+          "tier": null,
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "note": "Google publishes no per-token cache-write price at effective_date; Gemini 4 cache writes become billable on 2027-01-12 at 1.25x base input. Recorded cache_write_input_tokens is 0 for this model."
+        },
+        "output": {
+          "usd_per_1m_tokens": 15.0,
+          "tier": "Standard",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      },
+      "notes": "raw_model_id carries the harness thinking level; Google publishes one Standard-tier price for gemini-4-neon across thinking levels. This is a public reference estimate, not billed_actual."
+    },
+    "MiniMax-M4": {
+      "display_name": "MiniMax-M4",
+      "provider": "MiniMax",
+      "prices": {
+        "input": {
+          "usd_per_1m_tokens": 0.8,
+          "source": "https://platform.minimax.io/docs/pricing/overview"
+        },
+        "cache_read": {
+          "usd_per_1m_tokens": 0.05,
+          "source": "https://platform.minimax.io/docs/pricing/overview"
+        },
+        "cache_write": {
+          "usd_per_1m_tokens": null,
+          "tier": null,
+          "source": "https://platform.minimax.io/docs/pricing/overview",
+          "note": "The provider publishes no per-token cache-write price; recorded cache_write_input_tokens is 0 for this model."
+        },
+        "output": {
+          "usd_per_1m_tokens": 3.1,
+          "source": "https://platform.minimax.io/docs/pricing/overview"
+        }
+      },
+      "notes": "MiniMax Code is subscription-based; this pay-as-you-go unit price is used only as a public reference estimate for pricelist_recomputed, not billed_actual."
+    }
+  }
 }
