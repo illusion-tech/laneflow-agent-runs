@@ -5,8 +5,9 @@ Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR de
 ## Contract & Architecture
 
 - **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 3`.
-- CI pins [**Agent Run Tracker v0.7.0**](https://github.com/illusion-tech/agent-run-tracker/releases/tag/v0.7.0) by commit. Use the same version to collect, validate and publish data locally. Releases before `v0.5.0` wrote older Run schemas that this dataset no longer accepts.
+- CI pins [**Agent Run Tracker v0.8.0**](https://github.com/illusion-tech/agent-run-tracker/releases/tag/v0.8.0) by commit. Use the same version to collect, validate and publish data locally. Releases before `v0.5.0` wrote older Run schemas that this dataset no longer accepts.
 - **Git** tracks Run events in JSONL and work item records in JSON. ART can rebuild the local SQLite query cache (`telemetry.db`) from these files.
+- **Public reference pricelists**: Maintained centrally in `agent-run-tracker` (`agent-run-registry`, inspectable offline via `art registry pricelist`) rather than in this data repository. Report commands recompute `pricelist_recomputed` reference cost estimates read-only at query time without mutating Run JSONL files or v1 Task link bindings.
 
 ## Layout
 
@@ -18,13 +19,12 @@ data/v1/repos/laneflow/
 └── tasks/<thousand-bucket>/
     ├── task-<number>.json
     └── links-<number>.json  (optional)
-pricelists/YYYY-MM.json
 schema/v1/event.schema.json
 ```
 
 `data/v1/datasets.json` declares that the `laneflow` dataset records the work items of `gh:illusion-tech/laneflow`. A Run links each of its work items, written `gh:illusion-tech/laneflow#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
 
-Optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.7.0/docs/cli-design.md#repair-and-retry-evidence) record verified associations for one work item. Existing Runs need no changes. With permission, use `art sync links` to record evidence or revoke a claim. Keep the input batch outside the dataset.
+Optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.8.0/docs/cli-design.md#repair-and-retry-evidence) record verified associations for one work item. Existing Runs need no changes. With permission, use `art sync links` to record evidence or revoke a claim. Keep the input batch outside the dataset.
 
 To preview a work item, refresh the local copy of `origin/main` and run `art --repo laneflow --data-repo <root> publish --task <task-id> --via pr --dry-run` with the verified absolute path to this repository. Check the links file and every selected Run, including Runs shared with other work items. Obtain separate permission to publish the selected files. Publishing with `--run` omits the links file.
 
@@ -39,7 +39,7 @@ CI runs two checks on every pull request and merge group:
 
 - **Maintainers' data pull requests** merge automatically: a maintainer who opens one with auto-merge on adds it to the queue, and it merges once both checks pass. A maintainer who wants a pull request looked at first leaves auto-merge off.
 - **Community pull requests** are reviewed and merged by a maintainer.
-- **Changes outside `data/v1/repos/laneflow/`**, such as CI, the schema, price lists, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer.
+- **Changes outside `data/v1/repos/laneflow/`**, such as CI, the schema, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer.
 
 After a push to `main`, `validate` runs again against the previous head of `main`.
 
@@ -53,5 +53,5 @@ External contributors are **never required** to upload run telemetry in order to
 
 ## License
 
-- **Dataset (`data/`, `pricelists/`, `snapshots/`)**: Creative Commons Attribution 4.0 International (**CC-BY-4.0**), see [`LICENSE-DATA`](LICENSE-DATA).
+- **Dataset (`data/`, `snapshots/`)**: Creative Commons Attribution 4.0 International (**CC-BY-4.0**), see [`LICENSE-DATA`](LICENSE-DATA).
 - **Schema & CI configuration (`schema/`, `.github/`)**: **Apache-2.0**, see [`LICENSE-CODE`](LICENSE-CODE).
