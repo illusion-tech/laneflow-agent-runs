@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: illusion-tech/agent-run-tracker
-          ref: aeb3a9a83decec252de76fde91cac36f3f89f9701deb01de234d9088f206308f # v0.7.0
+          ref: 0fc14f4f08566b9cb2ec466fd1ae0a1020ec7a9541f0098b4c5b471e6783f98f # v0.8.0
           path: .cache/agent-run-tracker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -44,7 +44,7 @@ jobs:
           cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- "${args[@]}"
 
   # A pull request that merges through the queue changes data only; CI,
-  # schema, price lists, the dataset declaration and the README are merged
+  # schema, the dataset declaration and the README are merged
   # by a maintainer. No path filter: every merge group must report this job.
   data-scope:
     if: github.event_name != 'push'
