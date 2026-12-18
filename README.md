@@ -1,6 +1,6 @@
 # laneflow-agent-runs
 
-Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR delivery telemetry for [`illusion-tech/laneflow`](https://github.com/illusion-tech/laneflow).
+Public, redacted JSONL datasets of AI agent runs, effort distributions, and PR delivery telemetry for [`illusion-tech/laneflow`](https://github.com/illusion-tech/laneflow) and its companion telemetry tool [`illusion-tech/agent-run-tracker`](https://github.com/illusion-tech/agent-run-tracker).
 
 ## Contract & Architecture
 
@@ -13,7 +13,7 @@ Public, redacted JSONL dataset of AI agent runs, effort distributions, and PR de
 
 ```text
 data/v1/datasets.json
-data/v1/repos/laneflow/
+data/v1/repos/<dataset>/
 ├── runs/YYYY-MM/run_<26-char-lowercase-ulid>.jsonl
 ├── prs/<thousand-bucket>/pr-<number>.json
 └── tasks/<thousand-bucket>/
@@ -22,24 +22,29 @@ data/v1/repos/laneflow/
 schema/v1/event.schema.json
 ```
 
-`data/v1/datasets.json` declares that the `laneflow` dataset records the work items of `gh:illusion-tech/laneflow`. A Run links each of its work items, written `gh:illusion-tech/laneflow#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
+`data/v1/datasets.json` declares the datasets accepted by this repository, isolated under separate directories:
+
+- `laneflow` records the work items of `gh:illusion-tech/laneflow` (`data/v1/repos/laneflow/`).
+- `agent-run-tracker` records the work items of `gh:illusion-tech/agent-run-tracker` (`data/v1/repos/agent-run-tracker/`).
+
+A Run links each of its work items, written `gh:<owner>/<repo>#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
 
 Optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.8.0/docs/cli-design.md#repair-and-retry-evidence) record verified associations for one work item. Existing Runs need no changes. With permission, use `art sync links` to record evidence or revoke a claim. Keep the input batch outside the dataset.
 
-To preview a work item, refresh the local copy of `origin/main` and run `art --repo laneflow --data-repo <root> publish --task <task-id> --via pr --dry-run` with the verified absolute path to this repository. Check the links file and every selected Run, including Runs shared with other work items. Obtain separate permission to publish the selected files. Publishing with `--run` omits the links file.
+To preview a work item, refresh the local copy of `origin/main` and run `art --repo <dataset> --data-repo <root> publish --task <task-id> --via pr --dry-run` (where `<dataset>` is `laneflow` or `agent-run-tracker`) with the verified absolute path to this repository. Check the links file and every selected Run, including Runs shared with other work items. Obtain separate permission to publish the selected files. Publishing with `--run` omits the links file.
 
 ## Checks and Merging
 
 CI runs two checks on every pull request and merge group:
 
 - **`validate`** runs `art validate . --base <baseline>` against the base of the pull request or merge group. It checks schema compliance, redaction, unique `ingest_event_id` values and link consistency. Published Run, PR, task and link files must stay in place. Run events can only be appended. PR and task records may be updated. Link files must retain every published claim, decision and revocation.
-- **`data-scope`** fails when the change touches anything outside `data/v1/repos/laneflow/`.
+- **`data-scope`** fails when the change touches anything outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`).
 
 `main` merges through a merge queue with rebase, so each pull request is checked again on top of the pull requests queued before it.
 
 - **Maintainers' data pull requests** merge automatically: a maintainer who opens one with auto-merge on adds it to the queue, and it merges once both checks pass. A maintainer who wants a pull request looked at first leaves auto-merge off.
 - **Community pull requests** are reviewed and merged by a maintainer.
-- **Changes outside `data/v1/repos/laneflow/`**, such as CI, the schema, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer.
+- **Changes outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`)**, such as CI, the schema, the dataset declaration or this README, fail `data-scope` and are merged by a maintainer. Changing `data/v1/datasets.json` also triggers `datasets_changed` under `validate --base` by design.
 
 After a push to `main`, `validate` runs again against the previous head of `main`.
 
@@ -47,7 +52,7 @@ After a push to `main`, `validate` runs again against the previous head of `main
 
 External contributors are **never required** to upload run telemetry in order to contribute to LaneFlow. If you choose to share your redacted run records:
 
-1. Fork this repository and add only your `data/v1/repos/laneflow/runs/YYYY-MM/<run_id>.jsonl` file(s).
+1. Fork this repository and add only your `data/v1/repos/<dataset>/runs/YYYY-MM/<run_id>.jsonl` file(s) (for `laneflow` or `agent-run-tracker`).
 2. Ensure all records pass `art validate . --base <main>`, where `<main>` is the freshly fetched `main` of this repository (no prompts, no shell command arguments, no local absolute paths, no secrets, no `billed_actual` costs, no change to published records).
 3. Open a pull request; CI runs the checks above, and a maintainer reviews and merges it.
 
