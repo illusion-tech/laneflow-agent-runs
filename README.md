@@ -37,7 +37,7 @@ CI also fails unless that tag points to `commit` and the `art` built from it rep
 CI runs two checks on every pull request and merge group:
 
 - **`validate`** checks `art-version.json`, builds the release it declares and runs `art validate . --base <baseline>` against the base of the pull request or merge group. It checks schema compliance, redaction, unique `ingest_event_id` values and link consistency. Published Run, PR, task and link files must stay in place. Run events can only be appended. PR and task records may be updated. Link files must retain every published claim, decision and revocation.
-- **`data-scope`** fails when a change touches anything outside the directories of declared datasets.
+- **`data-scope`** fails when a change touches anything outside the dataset directories that [the workflow](.github/workflows/validate.yml) lists. It does not read `data/v1/datasets.json`, so the change that declares a dataset also adds its directory to that list.
 
 `main` merges through a merge queue with rebase, so each pull request is checked again on top of the pull requests queued before it.
 
