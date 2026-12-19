@@ -25,28 +25,58 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # art-version.json declares the ART release that checks this
-      # repository, so local tools read the same pin as CI.
+      # repository. README.md states the rules for reading it, which ART
+      # applies as well, so they are checked on the parsed JSON values.
       - name: Read the pinned ART release
         id: art
+        shell: python3 {0}
         run: |
-          set -euo pipefail
-          file=art-version.json
-          jq -e 'keys == ["commit", "schema_version", "version"] and .schema_version == 1' "$file" > /dev/null || {
-            echo "::error file=$file::expected exactly schema_version 1, version and commit"
-            exit 1
-          }
-          version=$(jq -r .version "$file")
-          commit=$(jq -r .commit "$file")
-          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-            echo "::error file=$file::version must be MAJOR.MINOR.PATCH"
-            exit 1
-          }
-          [[ $commit =~ ^[0-9a-f]{40}([0-9a-f]{24})?$ ]] || {
-            echo "::error file=$file::commit must be a full lowercase commit ID"
-            exit 1
-          }
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          import re
+          import sys
+
+          FILE = "art-version.json"
+
+
+          def fail(message):
+              print(f"::error file={FILE}::{message}")
+              sys.exit(1)
+
+
+          def unique(pairs):
+              names = [name for name, _ in pairs]
+              if len(names) != len(set(names)):
+                  fail("a field appears more than once")
+              return dict(pairs)
+
+
+          def not_json(name):
+              fail(f"{name} is not a JSON number")
+
+
+          try:
+              with open(FILE, encoding="utf-8") as file:
+                  pin = json.loads(
+                      file.read(), object_pairs_hook=unique, parse_constant=not_json
+                  )
+          except (OSError, ValueError) as err:
+              fail(f"expected one JSON object: {err}")
+          if not isinstance(pin, dict) or sorted(pin) != ["commit", "schema_version", "version"]:
+              fail("expected exactly schema_version, version and commit")
+          if type(pin["schema_version"]) is not int or pin["schema_version"] != 1:
+              fail("schema_version must be the integer 1")
+          version, commit = pin["version"], pin["commit"]
+          if not isinstance(version, str) or not re.fullmatch(
+              r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version
+          ):
+              fail("version must be MAJOR.MINOR.PATCH without leading zeros")
+          if not isinstance(commit, str) or not re.fullmatch(
+              r"[0-9a-f]{40}|[0-9a-f]{64}", commit
+          ):
+              fail("commit must be a full lowercase commit ID")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\ncommit={commit}\n")
       - name: Checkout agent-run-tracker
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,6 +84,30 @@ jobs:
           ref: ${{ steps.art.outputs.commit }}
           path: .cache/agent-run-tracker
           persist-credentials: false
+      # Only a release may be pinned: a later commit can build the same
+      # version, and an installed release must match what CI runs.
+      - name: Check that the commit is the release
+        working-directory: .cache/agent-run-tracker
+        env:
+          ART_VERSION: ${{ steps.art.outputs.version }}
+          ART_COMMIT: ${{ steps.art.outputs.commit }}
+        run: |
+          set -euo pipefail
+          tag=refs/tags/v$ART_VERSION
+          refs=$(git ls-remote origin "$tag" "$tag^{}")
+          # An annotated tag also lists the commit it points to as <tag>^{}.
+          release=$(awk -v ref="$tag^{}" '$2 == ref { print $1 }' <<< "$refs")
+          if [ -z "$release" ]; then
+            release=$(awk -v ref="$tag" '$2 == ref { print $1 }' <<< "$refs")
+          fi
+          if [ -z "$release" ]; then
+            echo "::error file=art-version.json::agent-run-tracker has no tag v$ART_VERSION"
+            exit 1
+          fi
+          if [ "$release" != "$ART_COMMIT" ]; then
+            echo "::error file=art-version.json::tag v$ART_VERSION points to $release, not $ART_COMMIT"
+            exit 1
+          fi
       - uses: dtolnay/rust-toolchain@stable
       - name: Check that the commit builds the declared version
         env:
