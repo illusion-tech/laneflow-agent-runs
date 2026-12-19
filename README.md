@@ -4,10 +4,9 @@ Public, redacted JSONL datasets of AI agent runs, effort distributions, and PR d
 
 ## Contract & Architecture
 
-- **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md). Run events carry `schema_version = 3`.
-- CI checks this repository with the Agent Run Tracker release that [`art-version.json`](art-version.json) declares. Use the same release to collect, validate and publish data locally. Releases before `v0.5.0` wrote older Run schemas that this dataset no longer accepts.
-- **Git** tracks Run events in JSONL and work item records in JSON. ART can rebuild the local SQLite query cache (`telemetry.db`) from these files.
-- **Public reference pricelists**: Maintained centrally in `agent-run-tracker` (`agent-run-registry`, inspectable offline via `art registry pricelist`) rather than in this data repository. Report commands recompute `pricelist_recomputed` reference cost estimates read-only at query time without mutating Run JSONL files or v1 Task link bindings.
+- **Normative contract**: [`docs/design/agent-run-telemetry.md`](https://github.com/illusion-tech/laneflow/blob/main/docs/design/agent-run-telemetry.md).
+- CI checks this repository with the Agent Run Tracker release that [`art-version.json`](art-version.json) declares. Use the same release to collect, validate and publish data locally.
+- This repository stores no prices: ART estimates costs from its own pricelist.
 
 ## Layout
 
@@ -23,10 +22,7 @@ data/v1/repos/<dataset>/
 schema/v1/event.schema.json
 ```
 
-`data/v1/datasets.json` declares the datasets accepted by this repository, isolated under separate directories:
-
-- `laneflow` records the work items of `gh:illusion-tech/laneflow` (`data/v1/repos/laneflow/`).
-- `agent-run-tracker` records the work items of `gh:illusion-tech/agent-run-tracker` (`data/v1/repos/agent-run-tracker/`).
+`data/v1/datasets.json` declares the datasets that this repository accepts. Each dataset records the work items of one repository under `data/v1/repos/<dataset>/`, and ART rejects records of an undeclared dataset and work items of any other repository. `links-<number>.json` holds the optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.8.0/docs/cli-design.md#repair-and-retry-evidence) of a work item.
 
 `art-version.json` declares the Agent Run Tracker release that checks this repository. CI rejects the file, and so must any tool that reads it, unless it is exactly one JSON object with these three fields, each appearing once:
 
@@ -36,40 +32,30 @@ schema/v1/event.schema.json
 
 CI also fails unless that tag points to `commit` and the `art` built from it reports `version`. To upgrade ART, change only this file.
 
-A Run links each of its work items, written `gh:<owner>/<repo>#<number>`, in a `task_linked` record, and an ended Run links at least one. ART refuses records of an undeclared dataset and work items of any other repository.
-
-Optional [repair and retry links](https://github.com/illusion-tech/agent-run-tracker/blob/v0.8.0/docs/cli-design.md#repair-and-retry-evidence) record verified associations for one work item. Existing Runs need no changes. With permission, use `art sync links` to record evidence or revoke a claim. Keep the input batch outside the dataset.
-
-To preview a work item, refresh the local copy of `origin/main` and run `art --repo <dataset> --data-repo <root> publish --task <task-id> --via pr --dry-run` (where `<dataset>` is `laneflow` or `agent-run-tracker`) with the verified absolute path to this repository. Check the links file and every selected Run, including Runs shared with other work items. Obtain separate permission to publish the selected files. Publishing with `--run` omits the links file.
-
 ## Checks and Merging
 
 CI runs two checks on every pull request and merge group:
 
 - **`validate`** checks `art-version.json`, builds the release it declares and runs `art validate . --base <baseline>` against the base of the pull request or merge group. It checks schema compliance, redaction, unique `ingest_event_id` values and link consistency. Published Run, PR, task and link files must stay in place. Run events can only be appended. PR and task records may be updated. Link files must retain every published claim, decision and revocation.
-- **`data-scope`** fails when the change touches anything outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`).
+- **`data-scope`** fails when a change touches anything outside the directories of declared datasets.
 
 `main` merges through a merge queue with rebase, so each pull request is checked again on top of the pull requests queued before it.
 
 - **Maintainers' data pull requests** merge automatically: a maintainer who opens one with auto-merge on adds it to the queue, and it merges once both checks pass. A maintainer who wants a pull request looked at first leaves auto-merge off.
 - **Community pull requests** are reviewed and merged by a maintainer.
-- **Changes outside declared dataset paths (`data/v1/repos/laneflow/` and `data/v1/repos/agent-run-tracker/`)**, such as CI, the schema, the dataset declaration, the ART release declaration or this README, fail `data-scope` and are merged by a maintainer. Changing `data/v1/datasets.json` also triggers `datasets_changed` under `validate --base` by design; do not relax normal data PR gates for a declaration migration.
+- **Other changes**, such as CI, the schema, either declaration or this README, fail `data-scope` and are merged by a maintainer.
 
-After a push to `main`, `validate` runs again against the previous head of `main`. For a `data/v1/datasets.json` migration, that first `main` push will also report `datasets_changed` rather than turning green automatically, so treat the migration as verified only after completing a full receipt:
-
-1. **Pre-merge**: on the frozen base and PR head, confirm only governance/declaration files changed (`data/v1/repos/` has zero diff) and full `art validate .` (without `--base`) passes using the pinned ART version.
-2. **Post-merge first `main` push**: verify `validate` reports only `datasets_changed` against the pre-merge `main` SHA and record its Actions run link separately.
-3. **Post-merge acceptance**: run full `art validate .` (without `--base`) on the exact merged `main` SHA with the pinned ART version, then verify a first or synthetic data PR for the newly declared dataset based on the new `main` passes both `validate` (`--base`) and `data-scope` and record that green run link separately.
+After a push to `main`, `validate` runs again against the previous head of `main`. A change to `data/v1/datasets.json` makes `validate` report `datasets_changed` both on its pull request and on that push, by design. Before merging such a change, confirm that `data/v1/repos/` is unchanged and that `art validate .` without `--base` passes. After merging, run it again on the merged `main`; the change is complete once the first data pull request of a newly declared dataset passes both checks.
 
 ## Voluntary Community Contributions
 
 External contributors are **never required** to upload run telemetry in order to contribute to LaneFlow. If you choose to share your redacted run records:
 
-1. Fork this repository and add only your `data/v1/repos/<dataset>/runs/YYYY-MM/<run_id>.jsonl` file(s) (for `laneflow` or `agent-run-tracker`).
-2. Ensure all records pass `art validate . --base <main>`, where `<main>` is the freshly fetched `main` of this repository (no prompts, no shell command arguments, no local absolute paths, no secrets, no `billed_actual` costs, no change to published records).
-3. Open a pull request; CI runs the checks above, and a maintainer reviews and merges it.
+1. Fork this repository and add only your `data/v1/repos/<dataset>/runs/YYYY-MM/<run_id>.jsonl` file(s).
+2. Ensure all records pass `art validate . --base <main>`, where `<main>` is the freshly fetched `main` of this repository.
+3. Open a pull request; a maintainer reviews and merges it.
 
 ## License
 
-- **Dataset (`data/`, `snapshots/`)**: Creative Commons Attribution 4.0 International (**CC-BY-4.0**), see [`LICENSE-DATA`](LICENSE-DATA).
-- **Schema & CI configuration (`schema/`, `.github/`)**: **Apache-2.0**, see [`LICENSE-CODE`](LICENSE-CODE).
+- **Dataset (`data/`)**: Creative Commons Attribution 4.0 International (**CC-BY-4.0**), see [`LICENSE-DATA`](LICENSE-DATA).
+- **Schema & CI configuration (`schema/`, `.github/`, `art-version.json`)**: **Apache-2.0**, see [`LICENSE-CODE`](LICENSE-CODE).

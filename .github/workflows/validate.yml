@@ -24,9 +24,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      # art-version.json declares the ART release that checks this
-      # repository. README.md states the rules for reading it, which ART
-      # applies as well, so they are checked on the parsed JSON values.
+      # README.md states the rules for art-version.json, which ART follows
+      # as well.
       - name: Read the pinned ART release
         id: art
         shell: python3 {0}
@@ -134,10 +133,8 @@ jobs:
           fi
           cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- "${args[@]}"
 
-  # A pull request that merges through the queue changes data only; CI,
-  # schema, the dataset declaration, the ART release declaration and the
-  # README are merged by a maintainer. No path filter: every merge group
-  # must report this job.
+  # Changes outside the dataset directories are merged by a maintainer. No
+  # path filter: every merge group must report this job.
   data-scope:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
