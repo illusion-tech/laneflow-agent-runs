@@ -24,14 +24,51 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # art-version.json declares the ART release that checks this
+      # repository, so local tools read the same pin as CI.
+      - name: Read the pinned ART release
+        id: art
+        run: |
+          set -euo pipefail
+          file=art-version.json
+          jq -e 'keys == ["commit", "schema_version", "version"] and .schema_version == 1' "$file" > /dev/null || {
+            echo "::error file=$file::expected exactly schema_version 1, version and commit"
+            exit 1
+          }
+          version=$(jq -r .version "$file")
+          commit=$(jq -r .commit "$file")
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error file=$file::version must be MAJOR.MINOR.PATCH"
+            exit 1
+          }
+          [[ $commit =~ ^[0-9a-f]{40}([0-9a-f]{24})?$ ]] || {
+            echo "::error file=$file::commit must be a full lowercase commit ID"
+            exit 1
+          }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - name: Checkout agent-run-tracker
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: illusion-tech/agent-run-tracker
-          ref: 0fc14f4f08566b9cb2ec466fd1ae0a1020ec7a9541f0098b4c5b471e6783f98f # v0.8.0
+          ref: ${{ steps.art.outputs.commit }}
           path: .cache/agent-run-tracker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
+      - name: Check that the commit builds the declared version
+        env:
+          ART_VERSION: ${{ steps.art.outputs.version }}
+          ART_COMMIT: ${{ steps.art.outputs.commit }}
+        run: |
+          set -euo pipefail
+          reported=$(cargo run --quiet --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- --version)
+          case "$reported" in
+            "art $ART_VERSION" | "art $ART_VERSION "*) ;;
+            *)
+              echo "::error file=art-version.json::commit $ART_COMMIT builds '$reported', not art $ART_VERSION"
+              exit 1
+              ;;
+          esac
       - name: Resolve the baseline
         run: bash .github/scripts/baseline.sh >> "$GITHUB_ENV"
       - name: Validate JSONL schema, redaction, idempotency keys and published records
@@ -44,8 +81,9 @@ jobs:
           cargo run --manifest-path .cache/agent-run-tracker/Cargo.toml --locked --bin art -- "${args[@]}"
 
   # A pull request that merges through the queue changes data only; CI,
-  # schema, the dataset declaration and the README are merged
-  # by a maintainer. No path filter: every merge group must report this job.
+  # schema, the dataset declaration, the ART release declaration and the
+  # README are merged by a maintainer. No path filter: every merge group
+  # must report this job.
   data-scope:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
