@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1747,
+  "task_id": "gh:illusion-tech/laneflow#790",
+  "merged": true,
+  "review_rework_rounds": 4,
+  "first_review_passed": true,
+  "commit_mappings": [
+    {
+      "original_oid": "c67511efadcba6d1739bbda39f4821d8f7ca5f8d",
+      "main_oid": "4ba4c00d8b4367c0e86491fa2bda0caf57ac2269",
+      "primary_run_id": "run_01m966r3sc61691bc7b1m9q8pz",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "eea5b27bd1ac80c7b2506a27140977c48cfffc71",
+      "main_oid": "f1f16ec9ab9cf446abe0bf22e78d4ad2b8a3b679",
+      "primary_run_id": "run_01m968ttpeay6gy2yaecdwzpk0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "278974a49fb0b77cdb0f9a0d7f042ef70b5c766f",
+      "main_oid": "927fdb3f4942d4ee6e8d057233b35959840968eb",
+      "primary_run_id": "run_01m968ttpeay6gy2yaecdwzpk0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "10768d81a7511a3e210b5261e8464d165f499823",
+      "main_oid": "a709473731af1a88a2f7e0c4ccad9bac33b527d8",
+      "primary_run_id": "run_01m96b450kc5076te7tjhnsm2s",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "e2fc954867c95f67d45e2f05af916576b7d3dd42",
+      "main_oid": "4245d9929aff35269d6cbde9c0e40251963dad52",
+      "primary_run_id": "run_01m96b450kc5076te7tjhnsm2s",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "adfe59cd6fcd45dab8ff77892f1daa16b8ea0061",
+      "main_oid": "e720845307759e98ab1061bdf18fb60e6b0f87a8",
+      "primary_run_id": "run_01m96egb9agq3239r8jeae0my0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "91ddad8703efb1a5e1e93d36efbd23bf28e00e2b",
+      "main_oid": "69e3b3ea18a5d45b62489fee2453800254a48d98",
+      "primary_run_id": "run_01m96gh3cmettxk5d56av9wj7f",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "9b30bc78d215e0f67526cded8ba3e5795d2034c0",
+      "main_oid": "43f0f6730b111b5e7bf455aae52f68fa6eb16a8e",
+      "primary_run_id": "run_01m9hq4chsegt321h7ck93aqvq",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "3da15fc2db844fc3b4da297426e27730e407b636",
+      "main_oid": "78bff0cdceb599af1d27028667a4a1bf9eb61272",
+      "primary_run_id": "run_01m9hq4chsegt321h7ck93aqvq",
+      "unresolved_reason": null
+    }
+  ]
+}
