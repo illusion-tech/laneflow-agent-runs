@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 144,
+  "task_id": "gh:illusion-tech/agent-run-tracker#139",
+  "merged": true,
+  "review_rework_rounds": 7,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "ae8fd34e79c688c237b6758680f6d3a00fe23a1b77eac0d9f5d00d7bde21a00a",
+      "main_oid": "2765a393c2cbbf3e9e16dd86c913fed65cbf28739d886dea6a6ab63f2ca7a6e4",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "fcff6119540c5d3dcce548d68f8190a96be68fbb7e66591f70eac683d70da7d0",
+      "main_oid": "606a578fe939730d14a5dcbe9af7cab5e04bacda340abc5a83fb36d9313a80b5",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "b0f58d00232bf385e6fda2a2dda815699eea61b078e04e58aa2a83ce5a5f422c",
+      "main_oid": "0f4827a9e6893e18dac5dd48a208f0bb42af32d35470d7b4ef282e422180fb85",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "578d1e0f5fa77bd8db5832735f05804e49ec0055a85fac1781607c83b9872c36",
+      "main_oid": "7c1e1dda351113d157ad3937ba939ece276d1b797acbb58d024b8a6564d050c6",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "a9cf8784e14e724d151215de507c2012049b532e7ff14fef32ef62e68789e2c7",
+      "main_oid": "1f973362022bd5ab99e7951477528e2509b84eaa83a09ef27d58f75e93224371",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "b095254f77a826f0f3acafc428d1beef97341fc06c7539aff910b578eb11873d",
+      "main_oid": "a368665267e4aca93f1d8c2e2b8f067b7ac37d0f61c80eb747536fabf629c4fc",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "4c6ca46890b07f9530079d63a100feada7268802b3939219d7c0ddb4df361666",
+      "main_oid": "81ead8e0e262a6980b701254f331a46ebbf7665795152771f3ccf02aaafb8b32",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f708a885962bcbec8952b26fb20d7d4bb8199592c1c6450c1a934f1a4da25c96",
+      "main_oid": "c7a989189671d46c576d113aa438d92e27ea9e0d18535733548b8338e03aa0c2",
+      "primary_run_id": "run_01ma885affjk7q8zc6cftfm6q2",
+      "unresolved_reason": null
+    }
+  ]
+}
