@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "task_id": "gh:illusion-tech/laneflow#1319",
+  "status": "closed",
+  "note": "Closed as not planned after the fixed transition index was removed in bf4b04b43.",
+  "recorded_at_ms": 1797727689022
+}
