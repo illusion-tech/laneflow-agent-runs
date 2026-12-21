@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 148,
+  "task_id": "gh:illusion-tech/agent-run-tracker#145",
+  "merged": true,
+  "review_rework_rounds": 8,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "9d2ba0c88ca06a2c3c6da929ad855cdce2779a06491b1c971f87586e167aef9d",
+      "main_oid": "76bca529f62d730392b793a9d7a6529614fe4bbb72c4820da83ca30b60de6100",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "00a483fe5a6f8748124f1b09b61117411946b05fc7a1739296e459f5dd8bd375",
+      "main_oid": "a38b0b9af2993c3e0c12336a795ab0e93dc6c04b3b8837808e2e4067011fc7c5",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "48d880f7a8244bf5556723024096daf51b00d0560ea7eba1c6ca028d3e74e3c3",
+      "main_oid": "b44274045d80e48c347afe905e030f4aa046f32bd146ae06bfb1c1df6ccfb8f8",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "1bc24a672403c7d58d99b77213935a002f98f9f8f6ed54271289bb06dfba4c62",
+      "main_oid": "79008a91754f812495a191c4f1e4090043799fddf7ea9e670855b5815d1355a9",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "91379ac316b8cdc775828f00d773077911fad6d7c922e5d97300968f2796d9ea",
+      "main_oid": "62faff9aebf51c6de767d75616b7bfc4f4c294756f291acfcce72a1d933843b7",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "66595a34cce02c52405c13251fa651f8b230a42372a8fdc85906ea7d174aaf93",
+      "main_oid": "2095de6eb2d5fc705731e42565a89049a62a4ef9b1e634cc4827f9a867f64af4",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f3516584dd72fdcd7bd359bffc5aaac12cd9d94b3c2dbec9a6ab71e0cd7c7217",
+      "main_oid": "b02c06c05737cebbc7216e7d371b799e0a5cb933e58a397a30d6ff316b810bb1",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "c590321998c6639b4b686f0cb67cdc4f30a23e75351267497350e208bccff7df",
+      "main_oid": "92550786668bbf8d68cf56d6c7225b12b8ee3bd5c7c348d9893a48bb6abaa1f9",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "cb66beb0250082832b4e6c21f0da9242b28c89ec4fcb86529494c31b15f9c3b0",
+      "main_oid": "7717a3f0be3b6e5691bf10478390ddf0ce12fd120ed4ac3f6a2b571ddcae5eda",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "7ca2bb504ea4c9a2e89a82c0d147f678b771cc9550e08f0ea781cdb91514aa68",
+      "main_oid": "da4655e5e5581f243c16e11b765c25eac76673badd5caa35d986fa85554d268e",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f79cddb9d7dee41acadd4a1c5416d0dd8a7a164003da10712fe17945afb3a096",
+      "main_oid": "a8183985873eba2336e9a60e2b072c7fa957d8f00f01fccb26196d3480bdd36b",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "589486e5e1bfca0dd8c375625e3a9ad0228892f14f3af3ee7be23038075f8f9e",
+      "main_oid": "c5a4ffaf656d4c797691423bb4890ba1228e3fe7ca1574663d9e451df6793dca",
+      "primary_run_id": null,
+      "unresolved_reason": null
+    }
+  ]
+}
