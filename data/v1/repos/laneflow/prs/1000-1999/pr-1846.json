@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1846,
+  "task_id": "gh:illusion-tech/laneflow#1845",
+  "merged": true,
+  "review_rework_rounds": 0,
+  "first_review_passed": true,
+  "commit_mappings": [
+    {
+      "original_oid": "bfc004885ce7ccbf09b98cedfc282553ff5f5a1d",
+      "main_oid": "f18b13f3e0d22e6e31b07488461aba5a019be0a3",
+      "primary_run_id": "run_01maghzczb5j3jkyv7y137qhzw",
+      "unresolved_reason": null
+    }
+  ]
+}
