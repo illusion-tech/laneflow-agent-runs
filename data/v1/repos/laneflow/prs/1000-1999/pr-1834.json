@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1834,
+  "task_id": "gh:illusion-tech/laneflow#1830",
+  "merged": true,
+  "review_rework_rounds": 3,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "bc951cc5e5f8ffe4e282adf518734e1ca2c1821a",
+      "main_oid": "e7770f2514ebe575db9897cb8c3e8fd66eb0da87",
+      "primary_run_id": "run_01mafest4jq2081vzx62yx1jm0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "913731293144d6e5c44561ca479dda4b0ef48e33",
+      "main_oid": "26862e19c6ce9761f891b33280dc0c16e23f6725",
+      "primary_run_id": "run_01mafest4jq2081vzx62yx1jm0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "69c8e608504690f21f52667911f8b1f648dd832c",
+      "main_oid": "2c21fd1ff296669444eb4011c7b651708b596e08",
+      "primary_run_id": "run_01mafest4jq2081vzx62yx1jm0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "8023843d3c080cf843439601d4d000ca7353d3b2",
+      "main_oid": "0cf64b9de23061ba363635f8c96955ac0e2a2d55",
+      "primary_run_id": "run_01mafest4jq2081vzx62yx1jm0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "4b52bfe11a33f85b6b8e7998d1532386dbd4485a",
+      "main_oid": "cef2184835673caf85a81c72a541055cf38e965e",
+      "primary_run_id": "run_01mafest4jq2081vzx62yx1jm0",
+      "unresolved_reason": null
+    }
+  ]
+}
