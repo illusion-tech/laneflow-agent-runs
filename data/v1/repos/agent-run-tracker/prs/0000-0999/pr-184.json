@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 184,
+  "task_id": "gh:illusion-tech/agent-run-tracker#184",
+  "merged": true,
+  "review_rework_rounds": 1,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "1a9b8079a73173a5e2a8f429737c90e9ba7fcd54fe878b5bf3d6284a850977fe",
+      "main_oid": "ad521fc54bb42919ee627fe2d59b9a7e0d9285a7527df8b9ff16de954a379f34",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "7fe12e3c4ea290a822b584e1b9f4eeb227392abd4c0e1f6cb072bdc4aa0baf66",
+      "main_oid": "84fea678164373ffb337bc0395b5ebb4e8c67967535bdf4beb65d1318b5658b3",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "2bdd6fa2db8a50ecc34a4f891bbd1ae2dc81d240483f4d613deffebbeabfb724",
+      "main_oid": "0b958b61c04819fd733c99db4568011a87d708566113100ce80579bf1a07c3da",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "3c44e1558fa0145b58e9113f1a664c94a2242c99606ba236e011e12bfa2b535b",
+      "main_oid": "d3dd804d0b1728a8c15ad530fafd0ab571abbd2d36fd773f77712b0188f3f1c6",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "e9265302686683486d6eaada860861f67aaf22534ff2c948123969ade58df605",
+      "main_oid": "996560f2d2d078453e4d2a602db4026620c507d085e90239a619c615174ddd7a",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "cc8ebc1916ba175f11dcc40f4ab4baab5d65bfd097d6b912cf24fde9e86acc21",
+      "main_oid": "78b40ca4d3d68d7fe85d8c43b86b0d0c9cdf95ab11382058c13d65e2c45484fa",
+      "primary_run_id": "run_01mah2j1dagvkzh4d6vgphkmtb",
+      "unresolved_reason": null
+    }
+  ]
+}
