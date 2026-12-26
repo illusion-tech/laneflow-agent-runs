@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1882,
+  "task_id": "gh:illusion-tech/laneflow#1575",
+  "merged": true,
+  "review_rework_rounds": 1,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "d88d85ba0ad4a6b83e979a534536c198b8a5e852",
+      "main_oid": "50dc9cd613c5a75638af00e029b6b14ed8a6e957",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "369019dffaa25c1d1640feec2024b15d47695531",
+      "main_oid": "a280bb01064fbf7b7f354534350f04477312462e",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "4e6ea34082ed0f18974b74885c61ce2f4fd572c6",
+      "main_oid": "b2e05c9cbd1f2e67e48b523165986a4997407790",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f288bcba8714abcc360178e3f0b5260d9fb7e6e0",
+      "main_oid": "3210ccb57c9010eb69408780adfe60e929b34824",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "c54d35c05767a8e7251259c07bc8954d2ab73528",
+      "main_oid": "4c6f538c1b1e089bd137eeda6811baa90bf866ce",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "a37d228fbd48b5f70e50bcbafa16c6b14202fd2f",
+      "main_oid": "ff1ff983418154001021f8ae32f4298b62d55b6b",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "9129356f7869f6ef2fe18fa0f0f3a377de50776f",
+      "main_oid": "e8e15dd06e70d8900f46cafc25c4fcfd292367e8",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "166d40a84a6437f4d78ff8ec65fe6d095b2dbacc",
+      "main_oid": "e104b2ad6d03dfd5003ddd3fae6f8dc6fe15f9c6",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "eb38ad93ad74a51f37397480db3e472b01e531db",
+      "main_oid": "a782f4fa158efa95858a4b44976c2c0d90c512e8",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f949c084fb8e436aa8eba5aff8cce44cb9d1c52b",
+      "main_oid": "4621b5c81b6bd0cf2506c0e0c9cb107ac98f0f1c",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "dd23886729b275e680668d7bbfc80601ae9d3a7c",
+      "main_oid": "e2e498a82a126d0a0dbe30b9448a84ad8582ec43",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "ad0d3d786c8f2b4a8b654cdf43578a2e24c5a7f9",
+      "main_oid": "2476ca33a3df4d03cf74106cd2c9ba97b88cb2a4",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "67dd9105e730d7a861f6bcf2e0fe96813097706d",
+      "main_oid": "199a731619188cce0de695dccbce1a0749ac062e",
+      "primary_run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "unresolved_reason": null
+    }
+  ],
+  "commit_rewrites": [
+    {
+      "run_id": "run_01map01ngan52ftc1skpdy4xj4",
+      "oids": [
+        "5f84c391f7b8a6b943b389207b6d20da7e4929af",
+        "f949c084fb8e436aa8eba5aff8cce44cb9d1c52b"
+      ],
+      "unresolved_reason": null
+    }
+  ]
+}
