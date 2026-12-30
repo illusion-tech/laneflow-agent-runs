@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 226,
+  "task_id": "gh:illusion-tech/agent-run-tracker#207",
+  "merged": true,
+  "review_rework_rounds": 3,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "5c0b85c82173db4412d75be4294c49b8cba03d69ae52fd03e4f60da681c72484",
+      "main_oid": "d8d5646ff5b33b450d96848cde20f803be0934ef0d9d2a0ba90d454b35b44a7a",
+      "primary_run_id": "run_01mb2wq6wqxz0krx042yrze56n",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "017a88ff941219bc2c2b6e7e3204a771f67cc23cbd0fc40ba415f671e71aa314",
+      "main_oid": "4d3286800893f1677b1543ba30a5ba571dc78172bf991511c4e9f0fe1dbe5eaf",
+      "primary_run_id": "run_01mb32qvrj3qnv8atnsz5bpjwe",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "dfa7aa5584aa2fbdc504b2b23981561c49bbe1a27e5df5ce5122bac6d4bee0fa",
+      "main_oid": "c79571921365bc5accf14eea347c6987bb52032a35e047fbf1d1a1d30f110784",
+      "primary_run_id": "run_01mb32qvrj3qnv8atnsz5bpjwe",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "f407979aad418e651adbf44c4aa211cb03478bae13759e0fb38de26372737c6b",
+      "main_oid": "f977c9c8dbf3bff540d1f550d87e7957b3795e2ebf18a3b22758fd2171f14d1c",
+      "primary_run_id": "run_01mb355gr9sefn98n816rk61z2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "45ad05d1b22759432543839091db44b453be70d0d0c8eac362056b5c5049cc7e",
+      "main_oid": "83b6587b4c5846b6f16fe34932ec474ae04bd7e1bb41759bcc1859f51da3e021",
+      "primary_run_id": "run_01mb355gr9sefn98n816rk61z2",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "c3955977d97833c93260f0811ed492f6a52cb3d26d8ffb18153202121d1bb5b6",
+      "main_oid": "c5a7506c90863516a426a7229ca9728ada668806a75c732783ff57ef3f519b55",
+      "primary_run_id": "run_01mb37zb15g04n7f3hbhf9cs23",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "9b78614265a8b684a6adf65678e5f8849e039154d4f37f70f2f257875a2a8357",
+      "main_oid": "138d2e1fbd353eefa3b34d401e2c50919f750d269ad815db3030b661f846edf7",
+      "primary_run_id": "run_01mb37zb15g04n7f3hbhf9cs23",
+      "unresolved_reason": null
+    }
+  ],
+  "commit_rewrites": [
+    {
+      "run_id": "run_01mb2wq6wqxz0krx042yrze56n",
+      "oids": [
+        "58d4a0557a37df50d216a357d714c77818319af09c0f95cc4a0299d0dbd3d2e5",
+        "5c0b85c82173db4412d75be4294c49b8cba03d69ae52fd03e4f60da681c72484"
+      ],
+      "unresolved_reason": "rewrite_conflict"
+    },
+    {
+      "run_id": "run_01mb306dbm6cjt8qzwyav09f9r",
+      "oids": [
+        "58d4a0557a37df50d216a357d714c77818319af09c0f95cc4a0299d0dbd3d2e5",
+        "5c0b85c82173db4412d75be4294c49b8cba03d69ae52fd03e4f60da681c72484"
+      ],
+      "unresolved_reason": "rewrite_conflict"
+    },
+    {
+      "run_id": "run_01mb32qvrj3qnv8atnsz5bpjwe",
+      "oids": [
+        "759699cdb1f155908da4ef9933c91990f0609e05d26270b8059b8d72b16e9378",
+        "017a88ff941219bc2c2b6e7e3204a771f67cc23cbd0fc40ba415f671e71aa314"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb32qvrj3qnv8atnsz5bpjwe",
+      "oids": [
+        "33ae318bf2fe3c9144c55aacfd47825a6ca59bc17224aa9776c4995ecde4426b",
+        "dfa7aa5584aa2fbdc504b2b23981561c49bbe1a27e5df5ce5122bac6d4bee0fa"
+      ],
+      "unresolved_reason": "rewrite_invalid_commit"
+    },
+    {
+      "run_id": "run_01mb355gr9sefn98n816rk61z2",
+      "oids": [
+        "13593aa0391d8903fd68035cb07ac1ee22e550a85d2ba59b30c65bb359b2cc1e",
+        "f407979aad418e651adbf44c4aa211cb03478bae13759e0fb38de26372737c6b"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb355gr9sefn98n816rk61z2",
+      "oids": [
+        "735aadec02c59483e039cb2ea16954396baa7d6244e8cfe28aee5ee7c8b08d30",
+        "45ad05d1b22759432543839091db44b453be70d0d0c8eac362056b5c5049cc7e"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb37zb15g04n7f3hbhf9cs23",
+      "oids": [
+        "1bc694f987ec25eecbe9f0249719b4f1793842fb16a57d6c396a546deb1ed5c8",
+        "c3955977d97833c93260f0811ed492f6a52cb3d26d8ffb18153202121d1bb5b6"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb37zb15g04n7f3hbhf9cs23",
+      "oids": [
+        "3643c5508b9fae49a72fcb478ef846d2945817698b6219a1591794f296eb8d78",
+        "9b78614265a8b684a6adf65678e5f8849e039154d4f37f70f2f257875a2a8357"
+      ],
+      "unresolved_reason": "rewrite_invalid_commit"
+    }
+  ]
+}
