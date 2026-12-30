@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 218,
+  "task_id": "gh:illusion-tech/agent-run-tracker#208",
+  "merged": true,
+  "review_rework_rounds": 2,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "6e1621896a73543b49bcab376102607207536c6b975b7ad7d8e9d0db5524426f",
+      "main_oid": "12b0c06452aa306ccf6ad7488a7ccd3ccb162d89efb7b54a4e042a711cf76d47",
+      "primary_run_id": "run_01mb2k22xmkmjasvc91w7zwca4",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "5690e2ad521fcf86867b35d2ddd0cd98f957fcea313f71739a146d7c7de3a0a3",
+      "main_oid": "70ffe71afa40bdbd8c9a478fe8f7aae78922042f7e098310d2f64b695b238e26",
+      "primary_run_id": "run_01mb2ppr72fanpf33930jb4wjj",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "1a45a3f9e9a98beccd02588f5adad69c233c2df0454112848d33523b980711b9",
+      "main_oid": "ef09ddc8033721f7216c55a533c98e9f58d9e9a63a18c3017fdd581d56b676d4",
+      "primary_run_id": "run_01mb2ryb4ydny8sstpb24z5hbz",
+      "unresolved_reason": null
+    }
+  ],
+  "commit_rewrites": [
+    {
+      "run_id": "run_01mb2k22xmkmjasvc91w7zwca4",
+      "oids": [
+        "ab149e5a40fbda02bc8ece575690341d5b290c3debb2302533a3db4d35f436e5",
+        "b49dca2bc3b9b80d097f46746f204ba6976880666a361eb336bc4809c69bb0dc",
+        "e2fb69da2a4e79b92914e929fec2c8b183154b89fe414ae9724eb1b9e05e8252",
+        "6e1621896a73543b49bcab376102607207536c6b975b7ad7d8e9d0db5524426f"
+      ],
+      "unresolved_reason": "rewrite_conflict"
+    },
+    {
+      "run_id": "run_01mb2ppr72fanpf33930jb4wjj",
+      "oids": [
+        "a9d4e4864cdc147d10e6dc53b5d318b7b73b7c5b062f0476650829bd310be832",
+        "f788d3a818f5df33fc8fdbedee50ff20e1523187ae2d84b70330dbf710a321df",
+        "5690e2ad521fcf86867b35d2ddd0cd98f957fcea313f71739a146d7c7de3a0a3"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb2ryb4ydny8sstpb24z5hbz",
+      "oids": [
+        "6727c6485480a5becd17ad59164f19268cc6580e3cbae9d8b67f10ca416e8d8e",
+        "66ec8bed10054e1e104b6e2c35c6ff34ef3267c88719e2540a3afee465629650",
+        "1a45a3f9e9a98beccd02588f5adad69c233c2df0454112848d33523b980711b9"
+      ],
+      "unresolved_reason": null
+    }
+  ]
+}
