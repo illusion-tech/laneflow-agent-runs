@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "repo": "agent-run-tracker",
+  "pr_number": 255,
+  "task_id": "gh:illusion-tech/agent-run-tracker#254",
+  "merged": true,
+  "review_rework_rounds": 2,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "003bc8256d6a3eecd2265d2803ea17deee4f7b3b56bfd7bfb72249da7fa4593a",
+      "main_oid": "cd44524be6c60e5c2387b7231e1ecb61f1118aee20fb05f6ba9c4697baddf02c",
+      "primary_run_id": "run_01mb5btycrzvnzmqz24hqphn2n",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "de5b5ff2dbbe611296121eff09e7036e2e7dbc8a1ac21ccd960491d14ba0f5c1",
+      "main_oid": "65afca2faa685320e42fa298ece3a213b6df8d458c39347722fd441077ea945f",
+      "primary_run_id": "run_01mb5btycrzvnzmqz24hqphn2n",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "65d2e07115529e35bb4d54eb8d4bde5f7a251ce5e63b0c40884ad13684eaef61",
+      "main_oid": "25fd08f1ac9dcc49c63799904fcb2f547d6285bfd1e5428894f77f37458d787d",
+      "primary_run_id": "run_01mb5btycrzvnzmqz24hqphn2n",
+      "unresolved_reason": null
+    }
+  ]
+}
