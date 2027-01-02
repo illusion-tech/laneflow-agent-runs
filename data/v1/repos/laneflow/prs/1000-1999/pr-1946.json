@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "repo": "laneflow",
+  "pr_number": 1946,
+  "task_id": "gh:illusion-tech/laneflow#1925",
+  "merged": true,
+  "review_rework_rounds": 2,
+  "first_review_passed": false,
+  "commit_mappings": [
+    {
+      "original_oid": "55d9f34a91c3e58820efe1d4d85769468f275bcb",
+      "main_oid": "71fe42cbbe126f3dd325625d0fd0caf442aee1f2",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "66e117057c97fe4db431c74dbcf978349152b1a6",
+      "main_oid": "adee623b7fde2d26e9bbb14c4944d6615ad8a446",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "4e234d6932fec50424d22909f12b872d247112d6",
+      "main_oid": "1fae1411612948ac25beb751257d289e4a4c4b30",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "5206bb5ed6b1adf0590f6b0fcad185251fa53a0b",
+      "main_oid": "dde79ccd1007036056ed0555e67644b0db232aab",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "7db3886d6616104b5cf95829b9866d2a5ce3b170",
+      "main_oid": "b0f0d36922e6a280e259bd9bd8604d5f0bebbf92",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "ae0868289e00b6d3fc44240336457a31d03add93",
+      "main_oid": "3fef743c544901af0a994da3f6077ff59f96dec4",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "5f7609a0353b328e4753967d1a11d34b8214ead7",
+      "main_oid": "fe3f92dc13f0e05d5dff2474f2fe627f03d63b45",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "4dc5f1d40f637b688e520ed37100e011fefc3986",
+      "main_oid": "795320e34eb458620e323ea6903ca199f14368b9",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "3e218473c95219ebd7219837b0dd6e72744edc13",
+      "main_oid": "14d43e3e222e5e8f20843f637ba13ac97cf81528",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "79329a63ee750310180e17910f3a0be7bb6d32b9",
+      "main_oid": "c150818524cdf6d0f2b5ee69fa86dc960be1062f",
+      "primary_run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "3209b904162f7bbb6c5835d9c1fc8d0af5384109",
+      "main_oid": "1b49b1e4582d89f01aebceacea9cff50aed9e44d",
+      "primary_run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "13ee3558fabb6819a0be02dcd712f8ed0ad8ebd9",
+      "main_oid": "a517f90da4c68c199834b10c7e3d646b3006ca82",
+      "primary_run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "7b0f87223e162ee473b6b0a477e6e8a1ec2b9055",
+      "main_oid": "b09a6ec9bcc657ea183094a6d7ba5e9d99d61916",
+      "primary_run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "99b1ced099bf1d6f2f60e947cabab84a361b72d0",
+      "main_oid": "f3f856465ecfdc93fadbd9d5c051cfda65b8818a",
+      "primary_run_id": "run_01mb5swqq3ryvre5hp033w4kp9",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "ba5f2a36ea00e03516faf524ee74f9c373bbaf56",
+      "main_oid": "88b885df7451d83f98a1c594a15b75785b920a15",
+      "primary_run_id": "run_01mb5wes2v0t1y9g337xn2rf62",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "c1c25e89d174b5b4d1b6204c80f20859a85a4188",
+      "main_oid": "fceecadad38e504be3e6cfd9c73ad6576cddb37b",
+      "primary_run_id": "run_01mb5z1gd8t9p5h0dsb4ynq808",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "b2f83c079616f158e2a098e0b0482183c9787152",
+      "main_oid": "ea1705c954cc429ba906fa6da65f9605a8a5c66a",
+      "primary_run_id": "run_01mb5z1gd8t9p5h0dsb4ynq808",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "60b84a55264fbc87fd2025f33d64e562949fafcc",
+      "main_oid": "523b102bf356f30d9da7ff64a95fe17296ef453b",
+      "primary_run_id": "run_01mb6w7ynzcamrv5e68w20cppc",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "cfd6f219ffc86ae107d785ada2999ee06b4663dd",
+      "main_oid": "5e4b90dd6f1c1ec3da2c4450c1c814f6fa8b9254",
+      "primary_run_id": "run_01mb6zctwm9btnqjt3qznd6w39",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "28cf1be585c7678ac0c520c4e9501e909d6e6c96",
+      "main_oid": "1b738b134ce2578efb44ee27d77d96739363246c",
+      "primary_run_id": "run_01mb6zctwm9btnqjt3qznd6w39",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "6500662cf80fe956b9b595062dff32b929b63622",
+      "main_oid": "dd531b97f0eccdaef9b7cbafe941e3457d0a5836",
+      "primary_run_id": "run_01mb756j8hwxqb6hk29bvbcwsb",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "d5bde9319474779f128e23f411b5ef2a25e59f21",
+      "main_oid": "3375594a10916e8a4b07ecf66a3cbbedf20cfc03",
+      "primary_run_id": "run_01mb7cvm9h61tt7mvkxkm4yfjs",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "5cdc9e6815e31231c68c8528e9cf5ff099e8a542",
+      "main_oid": "d773942da4049d1d5bbc0b92adc2c94880a30827",
+      "primary_run_id": "run_01mb7cvm9h61tt7mvkxkm4yfjs",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "41546847a2013a1dc79a081654119e2139e8b26d",
+      "main_oid": "761e5d9281ef1eb59d8f2ebfc6c2b65957ce367a",
+      "primary_run_id": "run_01mb87bw42pzf1mqhcspsdv4f0",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "5113c97711094637ff1d39f4f73131e858638cbf",
+      "main_oid": "4114b6ac921f023d9c1708b02a92d5bc303ed4bd",
+      "primary_run_id": "run_01mb8kym476yxqqysm95vvj82b",
+      "unresolved_reason": null
+    },
+    {
+      "original_oid": "6462166e7412c4819fbfdc5cfa3d6509e503efbb",
+      "main_oid": "a8474b06c528dc7bb558136384595e90919c58d8",
+      "primary_run_id": "run_01mbaz2fwdhgktfgx855hkjkbj",
+      "unresolved_reason": null
+    }
+  ],
+  "commit_rewrites": [
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "b9df3bd0239c461b703638d52cf7b91798455c11",
+        "55d9f34a91c3e58820efe1d4d85769468f275bcb"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "05f3b11c1b566babe91445113ce923aa723956d2",
+        "66e117057c97fe4db431c74dbcf978349152b1a6"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "0549f56efc620db11be892c914e9ca9dd71f8f38",
+        "4e234d6932fec50424d22909f12b872d247112d6"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "290ed2ba7081d6803ab7bd5aa0448789380d565e",
+        "5206bb5ed6b1adf0590f6b0fcad185251fa53a0b"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "b6e46daa9001866753fefc054c8e52780b022e5a",
+        "7db3886d6616104b5cf95829b9866d2a5ce3b170"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "552ff239b9ea57a457a032a0d84748bb893e01ce",
+        "ae0868289e00b6d3fc44240336457a31d03add93"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "f29b4756a2559c807574c61dc67d5d75506b2e15",
+        "5f7609a0353b328e4753967d1a11d34b8214ead7"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "1e58e02ea08ff60a4c036764dbb1f4412bb31f3d",
+        "4dc5f1d40f637b688e520ed37100e011fefc3986"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "003a3218127038166b36f3e808a821538a640b8a",
+        "3e218473c95219ebd7219837b0dd6e72744edc13"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5jeqdpdbs62a4aj769sgc0",
+      "oids": [
+        "c1662dd19ce873fc840b413dc10e8fd0f9bc0744",
+        "79329a63ee750310180e17910f3a0be7bb6d32b9"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "oids": [
+        "5a27ff86db6658a0bf29944178ed1900a908ddaa",
+        "3209b904162f7bbb6c5835d9c1fc8d0af5384109"
+      ],
+      "unresolved_reason": "rewrite_conflict"
+    },
+    {
+      "run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "oids": [
+        "db63aa0bdc90ac9a6d13cf605158e009571c9668",
+        "13ee3558fabb6819a0be02dcd712f8ed0ad8ebd9"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5nm5484d1r8ehdszf5ahwm",
+      "oids": [
+        "feaad5d699eb67abad610a846877b7b78f1ff3b2",
+        "7b0f87223e162ee473b6b0a477e6e8a1ec2b9055"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5swqq3ryvre5hp033w4kp9",
+      "oids": [
+        "4828fdc7cc2f3c93b40c5c243dc6fe331fb992dc",
+        "99b1ced099bf1d6f2f60e947cabab84a361b72d0"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5wes2v0t1y9g337xn2rf62",
+      "oids": [
+        "49a0db55b96a8da544d33befec15c7503c15ae8d",
+        "ba5f2a36ea00e03516faf524ee74f9c373bbaf56"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5z1gd8t9p5h0dsb4ynq808",
+      "oids": [
+        "54132851d4444d044d911fc8524639f5b781990d",
+        "c1c25e89d174b5b4d1b6204c80f20859a85a4188"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb5z1gd8t9p5h0dsb4ynq808",
+      "oids": [
+        "4597f5c5b0cbc42ceca92457344473cbb4b13ce9",
+        "b2f83c079616f158e2a098e0b0482183c9787152"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb6w7ynzcamrv5e68w20cppc",
+      "oids": [
+        "1035a3f5c0a1fe4ed8c2a8fc0a87de3cb2174759",
+        "60b84a55264fbc87fd2025f33d64e562949fafcc"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb6zctwm9btnqjt3qznd6w39",
+      "oids": [
+        "c607031ebde20f4638c57592b57bc21305d598ef",
+        "cfd6f219ffc86ae107d785ada2999ee06b4663dd"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb6zctwm9btnqjt3qznd6w39",
+      "oids": [
+        "2f5019376bf926eeac57e3b05fb78eba840317cd",
+        "28cf1be585c7678ac0c520c4e9501e909d6e6c96"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb756j8hwxqb6hk29bvbcwsb",
+      "oids": [
+        "45a363cf0bdafd0625507855863719974f2001a5",
+        "6500662cf80fe956b9b595062dff32b929b63622"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb7cvm9h61tt7mvkxkm4yfjs",
+      "oids": [
+        "68b594dfb425a4fcd6958153f93caa0e7063f86a",
+        "d5bde9319474779f128e23f411b5ef2a25e59f21"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb7cvm9h61tt7mvkxkm4yfjs",
+      "oids": [
+        "2c91261e4f0551615597220ed1d5cf195f068ad9",
+        "5cdc9e6815e31231c68c8528e9cf5ff099e8a542"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb87bw42pzf1mqhcspsdv4f0",
+      "oids": [
+        "ea006eb302daa26fdcfab2fbefda75c5dfa24d03",
+        "41546847a2013a1dc79a081654119e2139e8b26d"
+      ],
+      "unresolved_reason": null
+    },
+    {
+      "run_id": "run_01mb8kym476yxqqysm95vvj82b",
+      "oids": [
+        "bc3cf9eab222ae06a7d45e87b4a4e4ac6a9c781c",
+        "5113c97711094637ff1d39f4f73131e858638cbf"
+      ],
+      "unresolved_reason": null
+    }
+  ]
+}
